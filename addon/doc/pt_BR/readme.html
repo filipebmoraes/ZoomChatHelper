@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>ZoomChatHelper 2.2.0</title></head>
+<body>
+<h1>ZoomChatHelper 2.2.0</h1>
+<p>Requisitos: NVDA 2026.1 ou mais novo e Zoom Workplace com a interface em português do Brasil.</p>
+<p>Depois de instalar, reinicie o NVDA. Nas caixas de texto do chat, a leitura depende dos anúncios do próprio Zoom.</p>
+<p>O chat dentro de uma reunião ainda não foi testado.</p>
+<p>Este complemento usa o arquivo msedgewebview2.py, mas só age no Zoom: outros aplicativos que usam o WebView2 (WhatsApp, busca do Windows) continuam com o tratamento normal do NVDA ou dos complementos deles. Pode entrar em conflito com outro complemento que use o mesmo nome de arquivo.</p>
+<h2>Novidades da versão 2.2.0</h2>
+<ul>
+<li>Funciona também quando o NVDA lê o Zoom pelo UIA (Zoom aberto como administrador, ou a opção "Usar UIA com Chromium" ligada). Antes, nesse modo, vários comandos não funcionavam.</li>
+<li>Enter numa mensagem de áudio reproduz; Enter de novo para. Ao navegar, diz "Mensagem de áudio" e a duração.</li>
+<li>NVDA+Control+Shift+O com vários anexos abre uma lista para escolher um arquivo ou "Todos".</li>
+<li>NVDA+Shift+A para direto na lista de origens do anexo (Seu computador, Dropbox, OneDrive...), também a partir da lista de mensagens.</li>
+<li>Control+A na caixa de mensagem diz "Tudo selecionado"; Backspace e Delete leem o que foi apagado.</li>
+<li>Avisos "Respostas recolhidas" e "1 resposta expandida".</li>
+<li>Correções: Enter não abre mais por engano a edição da sua própria mensagem; os comandos de mensagem não agem fora de uma mensagem; NVDA+Shift+U pode ser repetido na mesma mensagem.</li>
+</ul>
+<h2>Comandos</h2>
+<ul>
+<li>NVDA+Shift+R - Responder à mensagem focada.</li>
+<li>Ctrl+Shift+U (sem tecla NVDA) - Ir para a primeira mensagem não lida da conversa aberta, dizendo quantas há a partir dela. Se não houver, vai para a mensagem mais recente e diz &quot;Nenhuma não lida&quot;. Funciona também a partir da caixa de mensagem.</li>
+<li>NVDA+Shift+N - O mesmo que Ctrl+Shift+U, mas só a partir da lista de mensagens.</li>
+<li>NVDA+Shift+A - Anexar arquivo: abre &quot;Mais&quot; e &quot;Anexar arquivo&quot; na barra de criação de mensagens e para na lista de origens (Seu computador, Dropbox, OneDrive, Google Drive, Box, SharePoint). Escolha com as setas e Enter. Funciona também a partir da lista de mensagens. Espere o aviso &quot;Anexar de&quot; antes de apertar as setas.</li>
+<li>NVDA+Control+Shift+V - Gravar mensagem de voz. O foco vai para o botão Parar; Enter nele termina a gravação e leva ao Reproduzir. Tab e Shift+Tab circulam só entre os controles da gravação (Cancelar, Parar, Reproduzir, Enviar); Cancelar e Enviar voltam para a caixa de mensagem. Se já houver gravação em andamento ou pendente, o atalho vai direto aos controles dela. Três modificadores porque NVDA+Shift+V é usado por outros addons.</li>
+<li>NVDA+Control+Shift+O - Baixar o anexo da mensagem focada. Com mais de um anexo, abre uma lista para escolher o arquivo, ou &quot;Todos&quot; (um de cada vez: o próximo começa quando você fecha a janela de salvar do anterior). Alguns arquivos (como documentos do Word) o Zoom só deixa pré-visualizar: nesse caso o addon avisa e o foco continua na mensagem. Se não encontrar o botão Baixar, tente a aba Arquivos da conversa (veja Ctrl+Shift+F abaixo).</li>
+<li>NVDA+Shift+E - Ler as reações (emojis) da mensagem focada.</li>
+<li>NVDA+Shift+C - Copiar o texto da mensagem focada para a área de transferência (abre &quot;Mais opções&quot; da mensagem e ativa &quot;Copiar&quot;, como o próprio Zoom faz).</li>
+<li>NVDA+Shift+Q - Citar a mensagem focada ao compor uma resposta (abre &quot;Mais opções&quot; da mensagem e ativa &quot;Citar&quot; - diferente de Responder simples, que não inclui a citação).</li>
+<li>NVDA+Shift+U - Marcar ou desmarcar a mensagem focada como não lida. Na lista de conversas, marca a conversa inteira como lida ou não lida e volta para ela.</li>
+<li>NVDA+Shift+L - Copiar o link direto da mensagem focada para a área de transferência (diferente de NVDA+Shift+C, que copia o texto).</li>
+<li>NVDA+Shift+F - Encaminhar a mensagem focada (abre o diálogo de encaminhar do Zoom - escolha o destinatário e envie manualmente).</li>
+<li>NVDA+Shift+M - Expandir e ler o conteúdo de uma mensagem encaminhada focada (recurso ainda experimental).</li>
+<li>Seta direita - Expandir as respostas da mensagem focada. Diz &quot;Sem respostas para expandir&quot; ou &quot;Respostas já expandidas&quot; quando for o caso.</li>
+<li>Seta esquerda - Recolher as respostas. Numa resposta, volta à mensagem principal e recolhe. Diz &quot;Sem respostas para recolher&quot; quando não houver.</li>
+<li>Enter numa mensagem de áudio - Reproduz o áudio (Enter de novo para). Nas outras mensagens o Enter continua como no Zoom.</li>
+<li>Aviso automático - Ao chegar numa mensagem com respostas, o NVDA diz &quot;Com respostas&quot; antes de ler (ou &quot;Respostas abertas&quot;, se já estiverem expandidas).</li>
+<li>Page Up e Page Down - Andar 10 mensagens na lista de mensagens.</li>
+<li>Control+Page Up e Control+Page Down - Ir para o dia anterior ou seguinte (os separadores de data, como &quot;Ontem&quot;).</li>
+<li>Home - Primeira mensagem já carregada. Control+Home - Início da conversa, carregando as mais antigas (pode demorar).</li>
+<li>End e Control+End - Mensagem mais recente.</li>
+<li>Nessas teclas de página, dia, início e fim, qualquer outra tecla para a caminhada e age normalmente.</li>
+<li>Enter na lista de conversas - Abre a conversa; se ela já estiver aberta, leva à caixa de mensagem. Em canais em que não se escreve, leva às mensagens, na primeira não lida.</li>
+<li>Ctrl+L - Vai para a lista de conversas e volta à última conversa aberta com Enter (até a 30ª posição).</li>
+<li>Caixas de mensagem e de resposta - Setas e Control+setas leem o anúncio do próprio Zoom, com tom mais agudo nas maiúsculas e a pontuação pelo nome.</li>
+<li>Ctrl+Shift+F (sem tecla NVDA) - Abrir a lista de arquivos (anexos) da conversa atual. Só age quando o foco está na lista de mensagens (Ctrl+NVDA+F já é usado pelo NVDA para localizar, no modo de navegação); nos demais casos, o Zoom recebe a tecla normalmente.</li>
+<li>NVDA+Shift+I - Depuração: registra no log do NVDA (consultável com NVDA+F1) os controles próximos ao foco atual. Útil quando um comando não encontra o que precisa.</li>
+<li>NVDA+Control+Shift+B - Ir para a barra de ferramentas da conversa aberta (nome da conversa e opções; use seta esquerda e direita). Apertando de novo, volta para a caixa de mensagem.</li>
+<li>NVDA+Shift+H - Mostra esta ajuda.</li>
+<li>Automático (sem tecla própria) - ao navegar por seta na lista de mensagens, o NVDA diz &quot;Anexo&quot; antes de uma mensagem com anexo, &quot;Mensagem de áudio&quot; com a duração nas mensagens de voz e &quot;Não lida&quot; nas mensagens não lidas encontradas pelo Ctrl+Shift+U.</li>
+</ul>
+</body>
+</html>
